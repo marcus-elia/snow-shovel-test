@@ -5,8 +5,8 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class Game extends JPanel implements ActionListener {
-    private static final int screenWidth = 800;
-    private static final int screenHeight = 400;
+    private static final int screenWidth = 1000;
+    private static final int screenHeight = 600;
     
     private ArrayList<Square> squares;
 
@@ -17,13 +17,23 @@ public class Game extends JPanel implements ActionListener {
         timer = new Timer(10, this);
         timer.start(); // Start the animation timer
         
-        Road road = new Road(screenHeight/2, 1, 48, Square.SIZE);
-        VerticalRoad verticalRoad = new VerticalRoad(screenWidth / 2, 40);
+        ArrayList<Road> roads = new ArrayList<Road>();
+        roads.add(new Road(screenHeight/2, 1, 48, Square.SIZE));
+        roads.add(new VerticalRoad(400, 48, Square.SIZE));
+        roads.add(new VerticalRoad(721, 48, Square.SIZE));
+        roads.add(new Road(100, 0.5, 48, Square.SIZE));
         
         squares = new ArrayList<Square>();
         for(int i = 0; i < screenWidth; i += Square.SIZE) {
         	for(int j = 0; j < screenHeight; j += Square.SIZE) {
-        		if (road.isInRoad(i, j, Square.SIZE) || verticalRoad.isInRoad(i, j, Square.SIZE)) {
+        		boolean isInRoad = false;
+        		for(Road road : roads) {
+        			if (road.isInRoad(i, j, Square.SIZE) ) {
+        				isInRoad = true;
+        				break;
+        			}
+        		}
+        		if (isInRoad) {
         			squares.add(new Pavement(i, j));
         		} else {
         			squares.add(new Grass(i, j));
