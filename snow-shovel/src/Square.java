@@ -23,4 +23,8 @@ public abstract class Square {
 	public void addSnow(int inches) {
 		setSnowInches(snowInches + inches);
 	}
+	
+	public String toString() {
+		return "Square centered at " + (x + SIZE / 2) + ", " + (y + SIZE / 2);
+	}
 }
