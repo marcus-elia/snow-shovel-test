@@ -17,7 +17,7 @@ public class Pavement extends Square {
 		} else {
 			g.setColor(Color.black);
 		}
-		g.fillRect(x, y, SIZE, SIZE);
+		g.fillRect(x + Square.CURRENT_OFFSET_X, y + Square.CURRENT_OFFSET_Y, SIZE, SIZE);
 
 		// Draw the border of the square
 		if (snowInches > 0) {
@@ -25,6 +25,6 @@ public class Pavement extends Square {
 		} else {
 			g.setColor(Color.GRAY);
 		}
-		g.drawRect(x, y, SIZE, SIZE);
+		g.drawRect(x + Square.CURRENT_OFFSET_X, y + Square.CURRENT_OFFSET_Y, SIZE, SIZE);
 	}
 }

@@ -4,6 +4,8 @@ import java.awt.Graphics;
 
 public abstract class Square {
 	public static int SIZE = 24;
+	public static int CURRENT_OFFSET_X = 0;
+	public static int CURRENT_OFFSET_Y = 0;
 	protected static int MAX_INCHES = 12;
 	
 	protected int x, y;

@@ -25,13 +25,14 @@ public class Grass extends Square {
 		// Draw the interior of the square
 		if (snowInches > 0) {
 			g.setColor(snowColor);
-			g.fillRect(x, y, SIZE, SIZE);
+			g.fillRect(x + Square.CURRENT_OFFSET_X, y + Square.CURRENT_OFFSET_Y, SIZE, SIZE);
 		} else {
 			g.setColor(Color.white);
-			g.fillRect(x, y, SIZE, SIZE);
+			g.fillRect(x + Square.CURRENT_OFFSET_X, y + Square.CURRENT_OFFSET_Y, SIZE, SIZE);
 			g.setColor(Color.green);
 			for(int i = 0; i < NUM_GRASS_PATCHES; i++) {
-				g.fillRect(x + (int)(SIZE * grassPatchLocationsX[i]), y + (int)(SIZE * grassPatchLocationsY[i]), 2, 2);
+				g.fillRect(x + Square.CURRENT_OFFSET_X + (int)(SIZE * grassPatchLocationsX[i]),
+						y + Square.CURRENT_OFFSET_Y + (int)(SIZE * grassPatchLocationsY[i]), 2, 2);
 			}
 		}
 
@@ -41,6 +42,6 @@ public class Grass extends Square {
 		} else {
 			g.setColor(Color.GRAY);
 		}
-		g.drawRect(x, y, SIZE, SIZE);
+		g.drawRect(x + Square.CURRENT_OFFSET_X, y + Square.CURRENT_OFFSET_Y, SIZE, SIZE);
 	}
 }

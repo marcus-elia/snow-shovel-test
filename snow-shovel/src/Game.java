@@ -7,8 +7,12 @@ import java.util.ArrayList;
 public class Game extends JPanel implements ActionListener {
     private static final int screenWidth = 1000;
     private static final int screenHeight = 600;
+    private static final double moveSpeed = 4.0;
+    private static final double diagonalMoveSpeed = moveSpeed / Math.sqrt(2);
     
     private ArrayList<Square> squares;
+
+	private boolean upKey, leftKey, downKey, rightKey;
 
     private final Timer timer;
 
@@ -16,6 +20,8 @@ public class Game extends JPanel implements ActionListener {
         // Create a Timer that triggers an ActionEvent every 10 milliseconds
         timer = new Timer(10, this);
         timer.start(); // Start the animation timer
+        this.addKeyListener(new KeyInput(this));
+        this.setFocusable(true);
         
         ArrayList<Road> roads = new ArrayList<Road>();
         roads.add(new Road(screenHeight/2, 1, 48, Square.SIZE));
@@ -41,6 +47,23 @@ public class Game extends JPanel implements ActionListener {
         	}
         }
     }
+    
+    public void setLeft(boolean input)
+	{
+		leftKey = input;
+	}
+	public void setRight(boolean input)
+	{
+		rightKey = input;
+	}
+	public void setUp(boolean input)
+	{
+		upKey = input;
+	}
+	public void setDown(boolean input)
+	{
+		downKey = input;
+	}
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -52,6 +75,41 @@ public class Game extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+    	if (upKey && downKey && leftKey && rightKey) {
+    		
+    	} else if (upKey && leftKey && rightKey) {
+    		Square.CURRENT_OFFSET_Y -= moveSpeed;
+    	} else if (upKey && leftKey && downKey) {
+    		Square.CURRENT_OFFSET_X += moveSpeed;
+    	} else if (leftKey && downKey && rightKey) {
+    		Square.CURRENT_OFFSET_Y += moveSpeed;
+    	} else if (downKey && leftKey && upKey) {
+    		Square.CURRENT_OFFSET_X -= moveSpeed;
+    	} else if (downKey && upKey) {
+    		
+    	} else if (rightKey && leftKey) {
+    		
+    	} else if (upKey && leftKey) {
+    		Square.CURRENT_OFFSET_X += diagonalMoveSpeed;
+    		Square.CURRENT_OFFSET_Y -= diagonalMoveSpeed;
+    	} else if (leftKey && downKey) {
+    		Square.CURRENT_OFFSET_X += diagonalMoveSpeed;
+    		Square.CURRENT_OFFSET_Y += diagonalMoveSpeed;		
+    	} else if (downKey && rightKey) {
+    		Square.CURRENT_OFFSET_X -= diagonalMoveSpeed;
+    		Square.CURRENT_OFFSET_Y += diagonalMoveSpeed;
+    	} else if (rightKey && upKey) {
+    		Square.CURRENT_OFFSET_X -= diagonalMoveSpeed;
+    		Square.CURRENT_OFFSET_Y -= diagonalMoveSpeed;
+    	} else if (upKey) {
+    		Square.CURRENT_OFFSET_Y -= moveSpeed;
+    	} else if (rightKey) {
+    		Square.CURRENT_OFFSET_X += moveSpeed;
+    	} else if (downKey) {
+    		Square.CURRENT_OFFSET_Y += moveSpeed;
+    	} else if (leftKey) {
+    		Square.CURRENT_OFFSET_X -= moveSpeed;
+    	}
         repaint(); // Request the JPanel to be redrawn
     }
 
@@ -63,5 +121,6 @@ public class Game extends JPanel implements ActionListener {
         frame.setSize(screenWidth, screenHeight);
         frame.setLocationRelativeTo(null); 
         frame.setVisible(true);
+        g.requestFocusInWindow();
     }
 }
